@@ -1,0 +1,31 @@
+name: raqeeb
+
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: raqeeb.m-elhabib.dev,backend
+      DJANGO_PUBLIC_URL: https://raqeeb.m-elhabib.dev
+      DJANGO_DB_PATH: /app/data/db.sqlite3
+    volumes:
+      - data:/app/data
+      - media:/app/media
+    ports:
+      - 127.0.0.1:8101:8000
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000/api
+    ports:
+      - 127.0.0.1:8100:3000
+    depends_on:
+      - backend
+
+volumes:
+  data:
+  media:

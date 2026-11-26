@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #dcefed;
+  --color-primary-100: #237c78;
+  --color-primary-200: #174b4a;
+  --color-secondary: #253b50;
+  --color-bg: #f7faf9;
+  --color-accent: #eff7f5;
+  --color-text-muted: #647579;
+  --color-border: #e2ebe8;
+
+  --font-thmanyah-regular: var(--font-thmanyah-regular);
+  --font-thmanyah-medium: var(--font-thmanyah-medium);
+  --font-thmanyah-bold: var(--font-thmanyah-bold);
+}
+
+button {
+  @apply cursor-pointer;
+}
